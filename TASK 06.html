@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Learning Profile and Web Development Lab 09 project">
+  <title>Student Learning Profile | Muhammad Ayaan Haider</title>
+
+  <style>
+    :root {
+      --navy: #14213d;
+      --blue: #2457a7;
+      --light-blue: #eaf2ff;
+      --ink: #263247;
+      --muted: #65738a;
+      --surface: #ffffff;
+      --page: #f4f7fb;
+      --border: #dce4ef;
+      --accent: #fca311;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(20, 33, 61, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .hero {
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy), #244b83);
+      padding: 54px 20px 42px;
+      text-align: center;
+    }
+
+    .hero .eyebrow {
+      margin: 0 0 8px;
+      color: #c8dcff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.15;
+    }
+
+    .hero .student-name {
+      margin: 15px 0 3px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .hero .campus {
+      margin: 0;
+      color: #dbe7fa;
+    }
+
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(20, 33, 61, 0.04);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 18px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-inner a {
+      display: inline-block;
+      padding: 13px 14px;
+      text-decoration: none;
+      color: var(--navy);
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-bottom: 3px solid transparent;
+    }
+
+    .nav-inner a:hover,
+    .nav-inner a:focus {
+      color: var(--blue);
+      border-bottom-color: var(--accent);
+    }
+
+    .container {
+      width: min(100% - 32px, 1050px);
+      margin: 30px auto 46px;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(20px, 4vw, 30px);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 82px;
+    }
+
+    .section-heading {
+      margin: 0 0 20px;
+      color: var(--navy);
+      font-size: 1.45rem;
+      padding-bottom: 11px;
+      border-bottom: 2px solid var(--light-blue);
+    }
+
+    h3 {
+      color: var(--blue);
+      margin: 18px 0 8px;
+      font-size: 1.05rem;
+    }
+
+    p { margin-top: 8px; }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .profile-item {
+      background: #f7f9fd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 15px;
+    }
+
+    .profile-item strong {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .highlight {
+      margin-top: 20px;
+      padding: 15px 18px;
+      background: var(--light-blue);
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .interest-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    li { padding: 3px 0; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      min-width: 520px;
+      border-collapse: collapse;
+      margin-top: 12px;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    caption {
+      text-align: left;
+      color: var(--muted);
+      padding: 0 0 10px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 13px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    tbody tr:nth-child(even) { background: #f5f8fd; }
+    tbody tr:hover { background: var(--light-blue); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px 18px;
+    }
+
+    .form-group { min-width: 0; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label, .group-label {
+      display: block;
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #c8d2e0;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid rgba(36, 87, 167, 0.15);
+      border-color: var(--blue);
+    }
+
+    input[type="radio"], input[type="checkbox"],
+    input[type="color"], input[type="range"], input[type="file"] {
+      width: auto;
+      accent-color: var(--blue);
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding: 8px 0;
+    }
+
+    .choice-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      font-weight: 400;
+    }
+
+    .readonly-note {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: 5px 0 0;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 19px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: var(--navy); }
+    .btn-secondary { background: #e9eef6; color: var(--navy); }
+    .btn-secondary:hover { background: #dce5f1; }
+
+    .svg-frame {
+      max-width: 440px;
+      margin: 10px auto 0;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #f7faff;
+    }
+
+    .svg-frame svg { display: block; width: 100%; height: auto; }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .media-box {
+      padding: 17px;
+      background: #f7f9fd;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    audio, video { display: block; width: 100%; max-width: 100%; }
+    .media-note { color: var(--muted); font-size: 0.85rem; }
+
+    .status-message {
+      display: none;
+      margin-top: 15px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #eaf7ef;
+      color: #17643a;
+      border: 1px solid #b9e3c8;
+    }
+
+    footer {
+      padding: 26px 18px;
+      text-align: center;
+      color: #dce7f7;
+      background: var(--navy);
+    }
+
+    footer p { margin: 4px 0; }
+
+    @media (max-width: 700px) {
+      .profile-grid, .interest-grid, .form-grid, .media-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-inner { justify-content: flex-start; }
+      .nav-inner a { padding: 10px 9px; font-size: 0.85rem; }
+      .container { width: min(100% - 20px, 1050px); margin-top: 18px; }
+      .section { padding: 19px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="hero">
+    <p class="eyebrow">Lab 09 · Web Development</p>
+    <h1>Student Learning Profile</h1>
+    <p class="student-name">MUHAMMAD AYAAN HAIDER</p>
+    <p>Roll No: 2650044</p>
+    <p class="campus">Air University · Bahu Campus · Shorkot Cantt.</p>
+  </header>
+
+  <nav class="nav-bar" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#about">About Me</a>
+      <a href="#interests">Interests</a>
+      <a href="#timetable">Timetable</a>
+      <a href="#registration">Registration</a>
+      <a href="#gallery">SVG Gallery</a>
+      <a href="#media">Media</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="section" id="about">
+      <h2 class="section-heading">About Me</h2>
+      <p>
+        I am a university student interested in computers, programming and
+        modern technology. I am learning the basics of web development and
+        improving my problem-solving skills.
+      </p>
+
+      <div class="profile-grid">
+        <div class="profile-item"><strong>Student Name</strong>MUHAMMAD AYAAN HAIDER</div>
+        <div class="profile-item"><strong>Roll Number</strong>2650044</div>
+        <div class="profile-item"><strong>University</strong>Air University</div>
+        <div class="profile-item"><strong>Campus</strong>Bahu Campus, Shorkot Cantt.</div>
+      </div>
+
+      <p class="highlight">
+        My learning goal is to build a strong foundation in Cyber Security,
+        programming and Web Development.
+      </p>
+    </section>
+
+    <section class="section" id="interests">
+      <h2 class="section-heading">My Learning Interests</h2>
+      <div class="interest-grid">
+        <div>
+          <h3>My Learning Goals</h3>
+          <ol>
+            <li>Learn HTML and CSS.</li>
+            <li>Understand programming languages.</li>
+            <li>Improve problem-solving skills.</li>
+            <li>Learn Cyber Security basics.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>My Favourite Topics</h3>
+          <ul>
+            <li>Cyber Security</li>
+            <li>Web Development</li>
+            <li>Computer Networking</li>
+            <li>C++ Programming</li>
+            <li>Information Technology</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="timetable">
+      <h2 class="section-heading">Weekly Study Timetable</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>My weekly study schedule</caption>
+          <thead>
+            <tr><th>Day</th><th>Subject</th><th>Study Time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Monday</td><td>Programming Fundamentals</td><td>9:00 AM – 11:00 AM</td></tr>
+            <tr><td>Tuesday</td><td>Cyber Security</td><td>10:00 AM – 12:00 PM</td></tr>
+            <tr><td>Wednesday</td><td>Web Development</td><td>9:00 AM – 11:00 AM</td></tr>
+            <tr><td>Thursday</td><td>Discrete Structures</td><td>10:00 AM – 12:00 PM</td></tr>
+            <tr><td>Friday</td><td>Computer Networking</td><td>9:00 AM – 11:00 AM</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="registration">
+      <h2 class="section-heading">Student Registration Form</h2>
+      <p>Complete the sample form below to practise different HTML form elements.</p>
+
+      <form id="registrationForm">
+        <h3>Personal Information</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullname" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" minlength="6" placeholder="At least 6 characters" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" pattern="[0-9]{11}" placeholder="03001234567" title="Enter an 11-digit phone number">
+          </div>
+          <div class="form-group">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="13" max="60" placeholder="Enter your age">
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob">
+          </div>
+          <div class="form-group full">
+            <span class="group-label">Gender</span>
+            <div class="choice-row">
+              <label><input type="radio" name="gender" value="Male"> Male</label>
+              <label><input type="radio" name="gender" value="Female"> Female</label>
+              <label><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+            </div>
+          </div>
+        </div>
+
+        <h3>Academic Information</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="institute">Institute</label>
+            <input type="text" id="institute" value="Air University, Bahu Campus" readonly>
+          </div>
+          <div class="form-group">
+            <label for="rollNumber">Student Roll Number</label>
+            <input type="text" id="rollNumber" value="2650044" disabled>
+            <p class="readonly-note">This field is disabled for this sample form.</p>
+          </div>
+          <div class="form-group">
+            <label for="program">Program</label>
+            <select id="program" name="program" required>
+              <option value="">Select your program</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Cyber Security">Cyber Security</option>
+              <option value="Artificial Intelligence">Artificial Intelligence</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="city">City</label>
+            <input list="cities" id="city" name="city" placeholder="Choose or type your city">
+            <datalist id="cities">
+              <option value="Shorkot"></option>
+              <option value="Multan"></option>
+              <option value="Lahore"></option>
+              <option value="Faisalabad"></option>
+            </datalist>
+          </div>
+          <div class="form-group full">
+            <span class="group-label">Areas of Interest</span>
+            <div class="choice-row">
+              <label><input type="checkbox" name="interest" value="Web Development"> Web Development</label>
+              <label><input type="checkbox" name="interest" value="Cyber Security"> Cyber Security</label>
+              <label><input type="checkbox" name="interest" value="Networking"> Networking</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="colour">Favourite Colour</label>
+            <input type="color" id="colour" name="colour" value="#2457a7">
+          </div>
+          <div class="form-group">
+            <label for="skill">HTML Skill Level</label>
+            <input type="range" id="skill" name="skill" min="1" max="10" value="5">
+          </div>
+          <div class="form-group full">
+            <label for="photo">Upload a Photo (optional)</label>
+            <input type="file" id="photo" name="photo" accept="image/*">
+          </div>
+          <div class="form-group full">
+            <label for="comments">Comments</label>
+            <textarea id="comments" name="comments" rows="4" placeholder="Write your comments here..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">Submit Form</button>
+          <button class="btn-secondary" type="reset">Clear Form</button>
+        </div>
+        <p class="status-message" id="formMessage" role="status">
+          Form checked successfully. This is a front-end demonstration; no information has been sent to a server.
+        </p>
+      </form>
+    </section>
+
+    <section class="section" id="gallery">
+      <h2 class="section-heading">SVG Graphic Gallery</h2>
+      <p>This house illustration is created with basic SVG shapes.</p>
+      <div class="svg-frame">
+        <svg viewBox="0 0 440 250" role="img" aria-labelledby="houseTitle houseDesc">
+          <title id="houseTitle">A simple house illustration</title>
+          <desc id="houseDesc">A small house with a red roof, windows, a door, sun and green ground.</desc>
+          <rect width="440" height="250" rx="10" fill="#dceeff"/>
+          <circle cx="365" cy="52" r="27" fill="#fca311"/>
+          <path d="M0 205 Q110 180 220 205 T440 205 V250 H0Z" fill="#91c788"/>
+          <rect x="130" y="112" width="180" height="100" fill="#f2c078" stroke="#8c572d" stroke-width="3"/>
+          <path d="M108 116 L220 34 L332 116 Z" fill="#b94b4b" stroke="#8d3030" stroke-width="4"/>
+          <rect x="203" y="151" width="42" height="61" fill="#80502d"/>
+          <circle cx="236" cy="183" r="3" fill="#f8df8c"/>
+          <rect x="151" y="135" width="34" height="34" fill="#bde7f5" stroke="#477b99" stroke-width="3"/>
+          <path d="M168 135 V169 M151 152 H185" stroke="#477b99" stroke-width="2"/>
+          <rect x="256" y="135" width="34" height="34" fill="#bde7f5" stroke="#477b99" stroke-width="3"/>
+          <path d="M273 135 V169 M256 152 H290" stroke="#477b99" stroke-width="2"/>
+          <text x="18" y="30" font-size="17" font-family="Arial" fill="#14213d" font-weight="bold">My Home</text>
+        </svg>
+      </div>
+    </section>
+
+    <section class="section" id="media">
+      <h2 class="section-heading">Multimedia Content</h2>
+      <div class="media-grid">
+        <div class="media-box">
+          <h3>Audio Player</h3>
+          <audio controls preload="metadata">
+            <source src="media/sound.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+          <p class="media-note">Place your audio file at <strong>media/sound.mp3</strong>.</p>
+        </div>
+        <div class="media-box">
+          <h3>Video Player</h3>
+          <video controls preload="metadata">
+            <source src="media/video.mp4" type="video/mp4">
+            Your browser does not support the video element.
+          </video>
+          <p class="media-note">Place your video file at <strong>media/video.mp4</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>MUHAMMAD AYAAN HAIDER</strong> · Roll No: 2650044</p>
+    <p>Air University, Bahu Campus, Shorkot Cantt.</p>
+    <p>Lab 09 — Web Development Practical</p>
+  </footer>
+
+  <script>
+    const registrationForm = document.getElementById("registrationForm");
+    const formMessage = document.getElementById("formMessage");
+
+    registrationForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!registrationForm.checkValidity()) {
+        registrationForm.reportValidity();
+        return;
+      }
+      formMessage.style.display = "block";
+      formMessage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    registrationForm.addEventListener("reset", function () {
+      formMessage.style.display = "none";
+    });
+  </script>
+</body>
+</html>
