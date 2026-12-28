@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayaan | Cybersecurity Student</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6fa;
+            color: #263248;
+            line-height: 1.7;
+        }
+
+        /* Navigation */
+        header {
+            background-color: #172554;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #93c5fd;
+        }
+
+        /* Welcome Section */
+        .hero {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .hero .subtitle {
+            font-size: 17px;
+        }
+
+        .hero a {
+            display: inline-block;
+            margin-top: 25px;
+            background-color: white;
+            color: #1e3a8a;
+            padding: 11px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .hero a:hover {
+            background-color: #dbeafe;
+        }
+
+        /* Main Content */
+        .container {
+            width: 84%;
+            max-width: 1050px;
+            margin: 45px auto;
+        }
+
+        .section {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 9px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .section h2 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            font-size: 25px;
+        }
+
+        .section p {
+            margin-bottom: 12px;
+            color: #475569;
+        }
+
+        /* Topic Cards */
+        .cards {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 220px;
+            background-color: #f1f5f9;
+            padding: 20px;
+            border-radius: 7px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        /* Cybersecurity Topics */
+        .topics h2 {
+            margin-top: 20px;
+            font-size: 25px;
+        }
+
+        .topics h3 {
+            color: #1e40af;
+            margin-top: 16px;
+            font-size: 21px;
+        }
+
+        .topics h4 {
+            color: #334155;
+            margin-top: 14px;
+            font-size: 18px;
+        }
+
+        .topics h5 {
+            color: #475569;
+            margin-top: 12px;
+            font-size: 16px;
+        }
+
+        .topics h6 {
+            color: #64748b;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        /* Skills List */
+        .skills-list {
+            padding-left: 22px;
+            color: #475569;
+        }
+
+        .skills-list li {
+            margin-bottom: 8px;
+        }
+
+        /* Useful Links */
+        .useful-link a {
+            color: #2563eb;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .useful-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #172554;
+            color: #dbeafe;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .section {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">Ayaan.</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#interests">Interests</a>
+            <a href="#topics">Cybersecurity</a>
+            <a href="#resources">Resources</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+
+        <p>WELCOME TO MY PERSONAL PORTFOLIO</p>
+
+        <h1>Muhammad Ayaan Haider</h1>
+
+        <p class="subtitle">
+            Cybersecurity Student | Technology Enthusiast
+        </p>
+
+        <p>
+            Learning how computers, networks and digital security work.
+        </p>
+
+        <a href="#about">Explore My Profile</a>
+
+    </section>
+
+    <main class="container">
+
+        <!-- About Me -->
+        <section class="section" id="about">
+
+            <h2>About Me</h2>
+
+            <p>
+                My name is <strong>MUHAMMAD AYAAN HAIDER</strong>.
+                I am a student at Air University, Bahu Campus,
+                Shorkot Cantt. I am currently studying cybersecurity
+                and learning the basics of computer science.
+            </p>
+
+            <p>
+                I am interested in understanding how computers
+                and networks work, how digital information is protected,
+                and how technology can be used safely.
+            </p>
+
+        </section>
+
+        <!-- Interests -->
+        <section class="section" id="interests">
+
+            <h2>My Areas of Interest</h2>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h3>Cybersecurity</h3>
+                    <p>
+                        Learning about online safety, security threats
+                        and ways to protect digital information.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Ethical Hacking</h3>
+                    <p>
+                        Understanding how security testing helps
+                        identify weaknesses in computer systems
+                        with proper permission.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <h3>Web Development</h3>
+                    <p>
+                        Exploring HTML and CSS to understand
+                        how websites are designed and developed.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Cybersecurity Topics -->
+        <section class="section topics" id="topics">
+
+            <h2>Cybersecurity Topics</h2>
+
+            <p>
+                These are some important areas of cybersecurity
+                that I am interested in learning about.
+            </p>
+
+            <h2>1. Network Security</h2>
+            <p>
+                Network security focuses on protecting computer
+                networks from unauthorized access and security threats.
+                Firewalls and secure connections are common examples.
+            </p>
+
+            <h3>2. Ethical Hacking</h3>
+            <p>
+                Ethical hacking involves testing computer systems
+                with permission to find security weaknesses
+                before they can be misused.
+            </p>
+
+            <h4>3. Malware and Viruses</h4>
+            <p>
+                Malware is harmful software designed to affect
+                computers or access information without permission.
+                Viruses, worms and ransomware are common examples.
+            </p>
+
+            <h5>4. Phishing Awareness</h5>
+            <p>
+                Phishing is a technique used by scammers to trick
+                people into sharing personal information through
+                fake emails, messages or websites.
+            </p>
+
+            <h6>5. Data Protection</h6>
+            <p>
+                Data protection means keeping personal and important
+                information safe. Strong passwords, encryption
+                and regular backups help protect data.
+            </p>
+
+        </section>
+
+        <!-- Skills -->
+        <section class="section">
+
+            <h2>What I Am Learning</h2>
+
+            <p>
+                During my studies, I am developing knowledge
+                and practical skills in different areas:
+            </p>
+
+            <ul class="skills-list">
+                <li>Basic computer and operating system concepts</li>
+                <li>HTML and CSS fundamentals</li>
+                <li>Introduction to Linux and Kali Linux</li>
+                <li>Computer networking fundamentals</li>
+                <li>File security and hash verification</li>
+                <li>Basic cybersecurity concepts</li>
+                <li>Online privacy and safe browsing practices</li>
+            </ul>
+
+        </section>
+
+        <!-- Learning Resources -->
+        <section class="section useful-link" id="resources">
+
+            <h2>Learning Resources</h2>
+
+            <p>
+                I use online educational resources to improve
+                my understanding of computers and cybersecurity.
+            </p>
+
+            <p>
+                <a href="https://www.w3schools.com"
+                   target="_blank">
+                    W3Schools
+                </a>
+                – For learning HTML and web development.
+            </p>
+
+            <p>
+                <a href="https://www.cisco.com"
+                   target="_blank">
+                    Cisco
+                </a>
+                – For networking and technology learning.
+            </p>
+
+            <p>
+                <a href="https://www.cyber.gov.au"
+                   target="_blank">
+                    Australian Cyber Security Centre
+                </a>
+                – For cybersecurity awareness and online safety.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            &copy; 2026 Muhammad Ayaan Haider.
+            All Rights Reserved.
+        </p>
+
+        <p>
+            Cybersecurity Student | Air University
+        </p>
+
+    </footer>
+
+</body>
+</html>
+

@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Muhammad Ayaan Haider | HTML Styles and Classes</title>
+
+    <style>
+
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #263445;
+            line-height: 1.7;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: #172b4d;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #1e40af;
+            color: white;
+            text-align: center;
+            padding: 65px 20px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            color: #dbeafe;
+            font-size: 16px;
+        }
+
+        .hero .tag {
+            display: inline-block;
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #bfdbfe;
+        }
+
+        .student-info {
+            margin-top: 22px;
+            display: inline-block;
+            background-color: rgba(255,255,255,0.10);
+            padding: 14px 25px;
+            border-radius: 7px;
+        }
+
+        .student-info p {
+            margin: 3px 0;
+        }
+
+        /* Main Container */
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        /* Content Sections */
+        .section {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .section h2 {
+            color: #1e3a8a;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #64748b;
+            margin-bottom: 22px;
+            font-size: 14px;
+        }
+
+        /* Example Cards */
+        .example {
+            background-color: #f8fafc;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+        }
+
+        .example h3 {
+            color: #334155;
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        /* Inline Style Examples */
+        .blue-text {
+            color: #2563eb;
+            font-size: 20px;
+        }
+
+        .yellow-background {
+            background-color: #fef9c3;
+            border: 1px solid #eab308;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .right-text {
+            text-align: right;
+            font-family: "Times New Roman", serif;
+        }
+
+        /* HTML Classes */
+        .highlight {
+            background-color: #fef08a;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+
+        .note {
+            color: #b91c1c;
+            font-style: italic;
+        }
+
+        .box {
+            border: 2px solid #2563eb;
+            padding: 20px;
+            background-color: #eff6ff;
+            border-radius: 7px;
+            margin-bottom: 15px;
+        }
+
+        .box h3 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        /* Text Formatting */
+        .format-text {
+            background-color: #f8fafc;
+            padding: 20px;
+            border-left: 4px solid #2563eb;
+            border-radius: 5px;
+        }
+
+        mark {
+            background-color: #fde68a;
+            padding: 2px 4px;
+        }
+
+        /* Learning Summary */
+        .summary {
+            border-left: 4px solid #2563eb;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #172b4d;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 28px 15px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+
+        <div class="logo">Ayaan.</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#inline">Inline Styles</a>
+            <a href="#classes">HTML Classes</a>
+            <a href="#formatting">Formatting</a>
+        </nav>
+
+    </header>
+
+    <!-- Student Introduction -->
+    <section class="hero" id="home">
+
+        <span class="tag">AIR UNIVERSITY | AICT LAB</span>
+
+        <h1>MUHAMMAD AYAAN HAIDER</h1>
+
+        <p>HTML Styles and Classes Practical</p>
+
+        <div class="student-info">
+
+            <p><strong>Roll Number:</strong> 2650044</p>
+
+            <p><strong>University:</strong> Air University</p>
+
+            <p><strong>Campus:</strong> Bahu Campus, Shorkot Cantt.</p>
+
+            <p><strong>Department:</strong> Computer Science</p>
+
+        </div>
+
+    </section>
+
+    <main class="container">
+
+        <!-- Part A: Inline Styles -->
+        <section class="section" id="inline">
+
+            <h2>01. Inline CSS Styles</h2>
+
+            <p class="description">
+                Inline CSS allows us to apply styling directly
+                to an HTML element using the style attribute.
+            </p>
+
+            <div class="example">
+
+                <h3>Text Colour and Font Size</h3>
+
+                <p class="blue-text">
+                    This paragraph is blue and its font size is 20 pixels.
+                </p>
+
+            </div>
+
+            <div class="example">
+
+                <h3>Background and Border</h3>
+
+                <p class="yellow-background">
+                    This paragraph has a background colour and a border.
+                </p>
+
+            </div>
+
+            <div class="example">
+
+                <h3>Text Alignment and Font Family</h3>
+
+                <p class="right-text">
+                    This paragraph is right-aligned and uses a serif font.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Part B: HTML Classes -->
+        <section class="section" id="classes">
+
+            <h2>02. HTML Classes</h2>
+
+            <p class="description">
+                CSS classes allow us to apply the same design
+                to different HTML elements.
+            </p>
+
+            <div class="example">
+
+                <h3>Highlight Class</h3>
+
+                <p class="highlight">
+                    This paragraph uses the highlight class.
+                </p>
+
+            </div>
+
+            <div class="example">
+
+                <h3>Note Class</h3>
+
+                <p class="note">
+                    This paragraph uses the note class.
+                </p>
+
+            </div>
+
+            <div class="example">
+
+                <h3>Using Multiple Classes</h3>
+
+                <p class="highlight note">
+                    This paragraph uses both classes.
+                </p>
+
+            </div>
+
+            <h3 style="color: #1e3a8a; margin: 22px 0 12px;">
+                Reusing the Same Class
+            </h3>
+
+            <div class="box">
+
+                <h3>First Box</h3>
+
+                <p>
+                    This section is inside a div element
+                    that uses the box class.
+                </p>
+
+            </div>
+
+            <div class="box">
+
+                <h3>Second Box</h3>
+
+                <p>
+                    The same class is reused for
+                    <span class="highlight">any element</span>.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Part C: Text Formatting -->
+        <section class="section" id="formatting">
+
+            <h2>03. HTML Text Formatting</h2>
+
+            <p class="description">
+                HTML provides different tags to highlight,
+                remove, insert and format text.
+            </p>
+
+            <div class="format-text">
+
+                <p>
+                    This is <mark>marked</mark>,
+                    <del>deleted</del> and
+                    <ins>inserted</ins> text.
+                </p>
+
+                <p style="margin-top: 12px;">
+                    Chemical Formula: H<sub>2</sub>O
+                </p>
+
+                <p>
+                    Mathematics Example: x<sup>2</sup>
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Learning Summary -->
+        <section class="section summary">
+
+            <h2>What I Learned</h2>
+
+            <p>
+                Through this practical, I learned how to use
+                inline CSS, create reusable HTML classes,
+                style different elements and format text.
+                These concepts help me design better and
+                more organized websites.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            Prepared by <strong>MUHAMMAD AYAAN HAIDER</strong>
+        </p>
+
+        <p>Roll Number: 2650044</p>
+
+        <p>Air University, Bahu Campus, Shorkot Cantt.</p>
+
+        <p>Department of Computer Science</p>
+
+        <p>&copy; 2026 All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

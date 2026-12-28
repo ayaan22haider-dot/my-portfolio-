@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Registration | Air University</title>
+
+    <style>
+
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #263445;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            background-color: #172b4d;
+            color: white;
+            padding: 17px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .hero .tag {
+            color: #bfdbfe;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 34px;
+            margin: 10px 0;
+        }
+
+        .hero p {
+            color: #dbeafe;
+        }
+
+        /* Main Container */
+        .container {
+            width: 88%;
+            max-width: 950px;
+            margin: 35px auto;
+        }
+
+        /* Student Profile */
+        .student-card {
+            background-color: white;
+            padding: 22px 25px;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .student-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 5px;
+        }
+
+        .student-card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .roll {
+            background-color: #eff6ff;
+            color: #1e40af;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            align-self: center;
+        }
+
+        /* Form Sections */
+        .form-section {
+            background-color: white;
+            padding: 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+        }
+
+        .section-heading {
+            color: #1e3a8a;
+            font-size: 21px;
+            margin-bottom: 5px;
+        }
+
+        .section-description {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        /* Field Layout */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label,
+        .field-label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        /* Input Styling */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            color: #263445;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #2563eb;
+        }
+
+        input[readonly] {
+            background-color: #f1f5f9;
+            color: #64748b;
+        }
+
+        input:disabled {
+            background-color: #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* Radio and Checkbox */
+        .choice-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 8px;
+        }
+
+        .choice-group label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: normal;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: #1e40af;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Color and Range */
+        input[type="color"] {
+            width: 65px;
+            height: 38px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            cursor: pointer;
+            padding: 3px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #2563eb;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #f8fafc;
+            border: 1px dashed #94a3b8;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        button,
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 11px 21px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: #1e40af;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1e3a8a;
+        }
+
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-secondary:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn-outline {
+            background-color: white;
+            color: #1e40af;
+            border: 1px solid #1e40af !important;
+        }
+
+        .btn-outline:hover {
+            background-color: #eff6ff;
+        }
+
+        /* External Referral */
+        .referral {
+            background-color: white;
+            padding: 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            margin-bottom: 30px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #172b4d;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px 15px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+
+            .container {
+                width: 93%;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .student-card {
+                flex-direction: column;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+
+        <div class="logo">
+            AIR <span>UNIVERSITY</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#personal">Personal Details</a>
+            <a href="#academic">Academic Details</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+    <!-- Page Heading -->
+    <section class="hero" id="home">
+
+        <span class="tag">DEPARTMENT OF COMPUTER SCIENCE</span>
+
+        <h1>Student Registration Form</h1>
+
+        <p>Student Information and Academic Registration</p>
+
+    </section>
+
+    <main class="container">
+
+        <!-- Student Information -->
+        <div class="student-card">
+
+            <div>
+                <h3>MUHAMMAD AYAAN HAIDER</h3>
+
+                <p>Air University, Bahu Campus, Shorkot Cantt.</p>
+
+                <p>Department of Computer Science</p>
+            </div>
+
+            <div class="roll">
+                Roll No: 2650044
+            </div>
+
+        </div>
+
+        <!-- Registration Form -->
+        <form id="regform"
+              action="#"
+              method="post"
+              target="_self"
+              autocomplete="on">
+
+            <!-- Personal Information -->
+            <section class="form-section" id="personal">
+
+                <h2 class="section-heading">
+                    Personal Information
+                </h2>
+
+                <p class="section-description">
+                    Please provide your basic personal details below.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="fname">Full Name *</label>
+
+                        <input type="text"
+                               id="fname"
+                               name="fullname"
+                               placeholder="Enter your full name"
+                               maxlength="40"
+                               required
+                               autofocus>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="email">Email Address *</label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="example@email.com"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="pwd">Password (Dummy Password) *</label>
+
+                        <input type="password"
+                               id="pwd"
+                               name="password"
+                               placeholder="Enter a dummy password"
+                               minlength="6"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="phone">Phone Number</label>
+
+                        <input type="tel"
+                               id="phone"
+                               name="phone"
+                               pattern="[0-9]{11}"
+                               placeholder="03001234567">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="age">Age</label>
+
+                        <input type="number"
+                               id="age"
+                               name="age"
+                               min="16"
+                               max="60"
+                               value="18">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="dob">Date of Birth</label>
+
+                        <input type="date"
+                               id="dob"
+                               name="dob">
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <span class="field-label">Gender</span>
+
+                        <div class="choice-group">
+
+                            <label>
+                                <input type="radio"
+                                       id="male"
+                                       name="gender"
+                                       value="male">
+                                Male
+                            </label>
+
+                            <label>
+                                <input type="radio"
+                                       id="female"
+                                       name="gender"
+                                       value="female">
+                                Female
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Academic Information -->
+            <section class="form-section" id="academic">
+
+                <h2 class="section-heading">
+                    Academic Information
+                </h2>
+
+                <p class="section-description">
+                    Enter your educational and academic information.
+                </p>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="inst">Institute (Read Only)</label>
+
+                        <input type="text"
+                               id="inst"
+                               name="institute"
+                               value="Air University, Bahu Campus"
+                               readonly>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="sid">Student ID (Disabled)</label>
+
+                        <input type="text"
+                               id="sid"
+                               name="studentid"
+                               value="Assigned later"
+                               disabled>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="program">Select Program</label>
+
+                        <select id="program" name="program">
+
+                            <option value="cs">Computer Science</option>
+
+                            <option value="cys">Cyber Security</option>
+
+                            <option value="ai">Artificial Intelligence</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="city">City</label>
+
+                        <input list="cities"
+                               id="city"
+                               name="city"
+                               placeholder="Select or enter city">
+
+                        <datalist id="cities">
+
+                            <option value="Shorkot">
+                            <option value="Multan">
+                            <option value="Lahore">
+                            <option value="Faisalabad">
+
+                        </datalist>
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <span class="field-label">Areas of Interest</span>
+
+                        <div class="choice-group">
+
+                            <label>
+                                <input type="checkbox"
+                                       id="web"
+                                       name="interest"
+                                       value="web">
+                                Web Development
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                       id="db"
+                                       name="interest"
+                                       value="database">
+                                Databases
+                            </label>
+
+                            <label>
+                                <input type="checkbox"
+                                       id="net"
+                                       name="interest"
+                                       value="network">
+                                Networking
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="colour">Favourite Colour</label>
+
+                        <input type="color"
+                               id="colour"
+                               name="colour"
+                               value="#891537">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="skill">
+                            Comfort with HTML (1 to 10)
+                        </label>
+
+                        <input type="range"
+                               id="skill"
+                               name="skill"
+                               min="1"
+                               max="10"
+                               value="5">
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="photo">Upload Photo</label>
+
+                        <input type="file"
+                               id="photo"
+                               name="photo"
+                               accept="image/*">
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="msg">Additional Comments</label>
+
+                        <textarea id="msg"
+                                  name="comments"
+                                  rows="4"
+                                  placeholder="Write your comments here..."></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Form Buttons -->
+            <div class="button-group">
+
+                <input type="submit"
+                       class="btn-primary"
+                       value="Register"
+                       formenctype="multipart/form-data">
+
+                <input type="submit"
+                       class="btn-outline"
+                       value="Preview in New Tab"
+                       formaction="#"
+                       formmethod="get"
+                       formtarget="_blank">
+
+                <input type="submit"
+                       class="btn-secondary"
+                       value="Save Draft"
+                       formnovalidate>
+
+                <input type="reset"
+                       class="btn-secondary"
+                       value="Clear Form">
+
+            </div>
+
+        </form>
+
+        <!-- Referral Field Outside Form -->
+        <section class="referral" id="contact">
+
+            <label for="ref">Referred By (Outside the Form)</label>
+
+            <input type="text"
+                   id="ref"
+                   name="referral"
+                   form="regform"
+                   placeholder="Enter referral name">
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            Prepared by <strong>MUHAMMAD AYAAN HAIDER</strong>
+        </p>
+
+        <p>Roll Number: 2650044</p>
+
+        <p>Air University, Bahu Campus, Shorkot Cantt.</p>
+
+        <p>Department of Computer Science</p>
+
+        <p>&copy; 2026 | HTML Forms Practical</p>
+
+    </footer>
+
+</body>
+</html>
+

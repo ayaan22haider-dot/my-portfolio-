@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ayaan | Academic Dashboard</title>
+
+    <style>
+
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #263445;
+            line-height: 1.7;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #172b4d;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            margin: 10px 0;
+        }
+
+        .hero p {
+            color: #dbeafe;
+        }
+
+        .student-info {
+            display: inline-block;
+            background-color: rgba(255,255,255,0.10);
+            padding: 14px 25px;
+            margin-top: 20px;
+            border-radius: 7px;
+        }
+
+        .student-info p {
+            margin: 4px 0;
+        }
+
+        /* Main Container */
+        .container {
+            width: 85%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        /* Sections */
+        .section {
+            background-color: white;
+            padding: 28px;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .section h2 {
+            color: #1e3a8a;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Table Styling */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 500px;
+            margin-top: 15px;
+        }
+
+        caption {
+            font-size: 16px;
+            font-weight: bold;
+            color: #334155;
+            padding: 12px;
+        }
+
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 13px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #1e3a8a;
+            color: white;
+            font-size: 14px;
+        }
+
+        td {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        tbody tr:hover {
+            background-color: #e0ecff;
+        }
+
+        /* Subject Cards */
+        .cards {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 200px;
+            background-color: #f8fafc;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #2563eb;
+            border-radius: 7px;
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+            font-size: 17px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Lists */
+        .list-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .list-box {
+            flex: 1;
+            min-width: 220px;
+            background-color: #f8fafc;
+            padding: 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+        }
+
+        .list-box h3 {
+            color: #1e3a8a;
+            margin-bottom: 12px;
+        }
+
+        ul, ol {
+            padding-left: 22px;
+            color: #475569;
+        }
+
+        li {
+            margin-bottom: 9px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #172b4d;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 25px 15px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        footer strong {
+            color: white;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            .section {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+
+        <div class="logo">Ayaan.</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#timetable">Timetable</a>
+            <a href="#subjects">Subjects</a>
+            <a href="#lists">Learning Lists</a>
+        </nav>
+
+    </header>
+
+    <!-- Student Information -->
+    <section class="hero" id="home">
+
+        <p>AIR UNIVERSITY | DEPARTMENT OF COMPUTER SCIENCE</p>
+
+        <h1>My Academic Dashboard</h1>
+
+        <p>Student Profile and Weekly Learning Schedule</p>
+
+        <div class="student-info">
+
+            <p><strong>Name:</strong> MUHAMMAD AYAAN HAIDER</p>
+
+            <p><strong>Roll Number:</strong> 2650044</p>
+
+            <p><strong>University:</strong> Air University</p>
+
+            <p><strong>Campus:</strong> Bahu Campus, Shorkot Cantt.</p>
+
+            <p><strong>Department:</strong> Computer Science</p>
+
+        </div>
+
+    </section>
+
+    <main class="container">
+
+        <!-- Weekly Timetable -->
+        <section class="section" id="timetable">
+
+            <h2>My Weekly Timetable</h2>
+
+            <p class="description">
+                A sample weekly study schedule showing
+                different subjects and their timings.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <caption>Sample Weekly Timetable</caption>
+
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Subject</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Monday</td>
+                            <td>Programming Fundamentals</td>
+                            <td>09:00 AM - 10:30 AM</td>
+                        </tr>
+
+                        <tr>
+                            <td>Tuesday</td>
+                            <td>Cybersecurity</td>
+                            <td>10:30 AM - 12:00 PM</td>
+                        </tr>
+
+                        <tr>
+                            <td>Wednesday</td>
+                            <td>Discrete Structures</td>
+                            <td>09:00 AM - 10:30 AM</td>
+                        </tr>
+
+                        <tr>
+                            <td>Thursday</td>
+                            <td>Web Development Lab</td>
+                            <td>11:00 AM - 12:30 PM</td>
+                        </tr>
+
+                        <tr>
+                            <td>Friday</td>
+                            <td>Computer Fundamentals</td>
+                            <td>09:00 AM - 10:30 AM</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Subjects -->
+        <section class="section" id="subjects">
+
+            <h2>My Study Subjects</h2>
+
+            <p class="description">
+                Some important subjects that I am studying
+                during my university semester.
+            </p>
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Programming</h3>
+
+                    <p>
+                        Learning C++ programming, logic building
+                        and problem-solving techniques.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Cybersecurity</h3>
+
+                    <p>
+                        Understanding network security,
+                        digital threats and data protection.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>Discrete Structures</h3>
+
+                    <p>
+                        Studying logic, sets, relations,
+                        functions and mathematical concepts.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HTML Lists -->
+        <section class="section" id="lists">
+
+            <h2>HTML Lists</h2>
+
+            <p class="description">
+                HTML provides different types of lists
+                to organize information on a webpage.
+            </p>
+
+            <div class="list-container">
+
+                <!-- Unordered List -->
+                <div class="list-box">
+
+                    <h3>My Learning Interests</h3>
+
+                    <ul>
+
+                        <li>Cybersecurity Fundamentals</li>
+
+                        <li>Ethical Hacking Concepts</li>
+
+                        <li>Web Development</li>
+
+                        <li>Computer Networking</li>
+
+                        <li>Linux Operating System</li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Ordered List -->
+                <div class="list-box">
+
+                    <h3>My Study Routine</h3>
+
+                    <ol>
+
+                        <li>Review university lectures</li>
+
+                        <li>Practice programming exercises</li>
+
+                        <li>Complete practical lab tasks</li>
+
+                        <li>Revise important concepts</li>
+
+                        <li>Prepare for upcoming exams</li>
+
+                    </ol>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Cybersecurity Topics -->
+        <section class="section">
+
+            <h2>Cybersecurity Learning Topics</h2>
+
+            <p class="description">
+                Some basic cybersecurity concepts
+                that I am interested in learning.
+            </p>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Topic</th>
+                            <th>Description</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Network Security</td>
+                            <td>Protecting computer networks and connections.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Ethical Hacking</td>
+                            <td>Testing systems with proper permission.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Phishing Awareness</td>
+                            <td>Recognizing fake messages and websites.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Data Protection</td>
+                            <td>Keeping important information secure.</td>
+                        </tr>
+
+                        <tr>
+                            <td>Linux Basics</td>
+                            <td>Understanding Linux commands and tools.</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Learning Summary -->
+        <section class="section">
+
+            <h2>What I Learned</h2>
+
+            <p>
+                Through this practical, I learned how to create
+                HTML tables using table, tr, th, td, thead and tbody
+                elements. I also learned how to create ordered
+                and unordered lists using ol and ul tags.
+                These elements help organize information
+                clearly on a webpage.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            Prepared by <strong>MUHAMMAD AYAAN HAIDER</strong>
+        </p>
+
+        <p>Roll Number: 2650044</p>
+
+        <p>Air University, Bahu Campus, Shorkot Cantt.</p>
+
+        <p>Department of Computer Science</p>
+
+        <p>&copy; 2026 All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>
+

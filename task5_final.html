@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Ayaan Haider | Student Profile</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #263445;
+            line-height: 1.7;
+        }
+
+        /* Header */
+        header {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1e3a8a;
+            padding: 13px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 14px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #bfdbfe;
+        }
+
+        /* Main Container */
+        .container {
+            width: 88%;
+            max-width: 1050px;
+            margin: 30px auto;
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .section h2 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #dbeafe;
+            padding-bottom: 8px;
+        }
+
+        .section p {
+            margin-bottom: 12px;
+        }
+
+        .highlight {
+            background: #dbeafe;
+            padding: 3px 7px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .note {
+            color: #475569;
+            font-style: italic;
+        }
+
+        /* Student Details */
+        .details {
+            background: #f1f5f9;
+            padding: 15px;
+            border-left: 4px solid #2563eb;
+            border-radius: 5px;
+        }
+
+        /* Timetable */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f5f9;
+        }
+
+        /* Hobbies */
+        ul {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .gallery img {
+            width: 220px;
+            border-radius: 7px;
+            border: 3px solid #dbeafe;
+        }
+
+        img, video {
+            max-width: 100%;
+        }
+
+        /* SVG */
+        .graphic {
+            max-width: 100%;
+            height: auto;
+            border-radius: 7px;
+        }
+
+        /* Media */
+        audio, video {
+            display: block;
+            margin-top: 10px;
+            max-width: 100%;
+        }
+
+        /* Contact Form */
+        label {
+            display: block;
+            margin: 12px 0 5px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            padding: 11px 25px;
+            margin-top: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+        /* Footer */
+        footer {
+            background: #172554;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 22px;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        /* Mobile Design */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 23px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            .section {
+                padding: 18px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Muhammad Ayaan Haider</h1>
+        <p>Student Profile | Air University, Bahu Campus</p>
+        <p>Shorkot Cantt. | Roll No: 2650044</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#about">About Me</a>
+        <a href="#timetable">Timetable</a>
+        <a href="#hobbies">Hobbies</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- About Me -->
+        <section class="section" id="about">
+            <h2>About Me</h2>
+
+            <div class="details">
+                <p><strong>Name:</strong> Muhammad Ayaan Haider</p>
+                <p><strong>Roll Number:</strong> 2650044</p>
+                <p><strong>University:</strong> Air University</p>
+                <p><strong>Campus:</strong> Bahu Campus, Shorkot Cantt.</p>
+            </div>
+
+            <br>
+
+            <p>
+                My name is <span class="highlight">
+                Muhammad Ayaan Haider</span>.
+                I am a university student interested in computers,
+                technology and programming.
+            </p>
+
+            <p>
+                I am currently learning HTML and web development
+                as part of my AICT Lab activities. I enjoy exploring
+                new technologies and improving my computer skills.
+            </p>
+
+            <p class="note">
+                My aim is to gain practical knowledge and develop
+                useful skills for my future career.
+            </p>
+        </section>
+
+        <!-- Weekly Timetable -->
+        <section class="section" id="timetable">
+            <h2>My Weekly Timetable</h2>
+
+            <p>Here is a sample of my weekly study schedule.</p>
+
+            <table>
+                <caption>Weekly Class Schedule</caption>
+
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Subject</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Monday</td>
+                        <td>Programming Fundamentals</td>
+                        <td>09:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Tuesday</td>
+                        <td>Cyber Security</td>
+                        <td>10:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Wednesday</td>
+                        <td>Discrete Structures</td>
+                        <td>11:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Thursday</td>
+                        <td>Web Development</td>
+                        <td>09:00 AM</td>
+                    </tr>
+
+                    <tr>
+                        <td>Friday</td>
+                        <td>English Communication</td>
+                        <td>10:00 AM</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Hobbies -->
+        <section class="section" id="hobbies">
+            <h2>My Hobbies and Interests</h2>
+
+            <p>Some activities that I enjoy in my free time:</p>
+
+            <ul>
+                <li>Learning new computer skills</li>
+                <li>Exploring technology and cybersecurity</li>
+                <li>Practising programming</li>
+                <li>Watching educational videos</li>
+                <li>Playing outdoor games</li>
+            </ul>
+        </section>
+
+        <!-- Gallery -->
+        <section class="section" id="gallery">
+            <h2>My Gallery</h2>
+
+            <h3>My Photograph</h3>
+            <p class="note">
+                Add your photograph in the images folder
+                with the name profile.jpg.
+            </p>
+
+            <div class="gallery">
+                <img src="images/profile.jpg"
+                     alt="Student profile photograph">
+            </div>
+
+            <br>
+
+            <h3>SVG Graphic - My Home</h3>
+
+            <svg class="graphic" width="300" height="180"
+                 viewBox="0 0 300 180">
+
+                <rect width="300" height="180"
+                      fill="#bfdbfe"/>
+
+                <circle cx="245" cy="35" r="22"
+                        fill="#facc15"/>
+
+                <rect x="80" y="90" width="110"
+                      height="70" fill="#d6a56c"/>
+
+                <polygon points="65,90 135,35 205,90"
+                         fill="#b91c1c"/>
+
+                <rect x="120" y="120" width="30"
+                      height="40" fill="#78350f"/>
+
+                <line x1="0" y1="165" x2="300" y2="165"
+                      stroke="#15803d" stroke-width="15"/>
+
+                <text x="10" y="25" font-size="15"
+                      fill="#172554">My Home</text>
+            </svg>
+        </section>
+
+        <!-- Media -->
+        <section class="section">
+            <h2>My Media</h2>
+
+            <h3>Audio</h3>
+            <p>Sample audio file:</p>
+
+            <audio controls>
+                <source src="media/sound.mp3"
+                        type="audio/mpeg">
+                Your browser does not support audio.
+            </audio>
+
+            <br>
+
+            <h3>Video</h3>
+            <p>Sample video file:</p>
+
+            <video width="450" controls>
+                <source src="media/video.mp4"
+                        type="video/mp4">
+                Your browser does not support video.
+            </video>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="section" id="contact">
+            <h2>Contact Me</h2>
+
+            <p>
+                You can use this form to send a message
+                or leave a comment.
+            </p>
+
+            <form action="#" method="post">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name"
+                       name="name"
+                       placeholder="Enter your name"
+                       required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       required>
+
+                <label for="subject">Subject</label>
+                <input type="text" id="subject"
+                       name="subject"
+                       placeholder="Enter subject">
+
+                <label for="message">Your Message</label>
+                <textarea id="message" name="message"
+                          rows="5"
+                          placeholder="Write your message here">
+                </textarea>
+
+                <button type="submit">Send Message</button>
+                <button type="reset">Clear Form</button>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Muhammad Ayaan Haider | Roll No: 2650044</p>
+        <p>Air University, Bahu Campus, Shorkot Cantt.</p>
+        <p>Lab 09 - Web Development Practice</p>
+        <p>&copy; 2026 All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
+
